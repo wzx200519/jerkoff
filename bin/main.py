@@ -55,7 +55,6 @@ def main():
 
     # 定义子弹, 各种敌机和我方敌机的毁坏图像索引
     bullet_index = 0
-    e1_destroy_index = 0
     me_destroy_index = 0
 
     # 定义子弹实例化个数
@@ -97,11 +96,11 @@ def main():
                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
                                  2)
             else:
-                if e1_destroy_index == 0:
+                if each.destroy_index == 0:
                     enemy1_down_sound.play()
-                screen.blit(each.destroy_images[e1_destroy_index], each.rect)
-                e1_destroy_index = (e1_destroy_index + 1) % 4
-                if e1_destroy_index == 0:
+                screen.blit(each.destroy_images[each.destroy_index], each.rect)
+                each.destroy_index = (each.destroy_index + 1) % 4
+                if each.destroy_index == 0:
                     each.reset()
 
         # 当我方飞机存活状态, 正常展示

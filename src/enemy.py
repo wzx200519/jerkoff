@@ -29,7 +29,7 @@ class SmallEnemy(pygame.sprite.Sprite):
             randint(0, self.width - self.rect.width),  randint(-5 * self.rect.height, -5),
         )
         self.active = True
-        # 加载飞机损毁图片
+        self.destroy_index = 0
         self.destroy_images = []
         self.destroy_images.extend(
             [
