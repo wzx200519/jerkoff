@@ -1,0 +1,12 @@
+diff --git a/src/enemy.py b/src/enemy.py
+index cf5d93c..b8b3ea4 100644
+--- a/src/enemy.py
++++ b/src/enemy.py
+@@ -57,6 +57,7 @@ class SmallEnemy(pygame.sprite.Sprite):
+         """
+         self.rect.left, self.rect.top = (randint(0, self.width - self.rect.width), randint(-5 * self.rect.height, 0))
+         self.active = True
++        self.destroy_index = 0
+ 
+ 
+ class MidEnemy(pygame.sprite.Sprite):
