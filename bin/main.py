@@ -96,9 +96,13 @@ def main():
                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
                                  2)
             else:
-                if each.destroy_index == 0:
+                if not each.is_destroying:
+                    each.is_destroying = True
                     enemy1_down_sound.play()
                 screen.blit(each.destroy_images[each.destroy_index], each.rect)
+                each.destroy_index = (each.destroy_index + 1) % 4
+                if each.destroy_index == 0:
+                    each.reset()
                 each.destroy_index = (each.destroy_index + 1) % 4
                 if each.destroy_index == 0:
                     each.reset()
@@ -122,8 +126,7 @@ def main():
                     b.move()
                     screen.blit(b.image, b.rect)
                     enemies_hit = pygame.sprite.spritecollide(b, enemies, False, pygame.sprite.collide_mask)
-                    if enemies_hit:  # 如果子弹击中飞机
-                        b.active = False  # 子弹损毁
+                            e.active = False  # 小型敌机损毁
                         for e in enemies_hit:
                             e.active = False  # 小型敌机损毁
 
@@ -139,8 +142,7 @@ def main():
         # 调用 pygame 实现的碰撞方法 spritecollide (我方飞机如果和敌机碰撞, 更改飞机的存活属性)
         enemies_down = pygame.sprite.spritecollide(our_plane, enemies, False, pygame.sprite.collide_mask)
         if enemies_down:
-            our_plane.active = False
-            for row in enemies:
+                row.active = False
                 row.active = False
 
         # 响应用户的操作
@@ -165,6 +167,10 @@ def main():
             our_plane.move_right()
 
         # 绘制图像并输出到屏幕上面
+
+
+
+
         pygame.display.flip()
 
 
