@@ -96,12 +96,13 @@ def main():
                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
                                  2)
             else:
-                if each.destroy_index == 0:
+                if each.destroy_index == 0 and not (delay % 3):
                     enemy1_down_sound.play()
                 screen.blit(each.destroy_images[each.destroy_index], each.rect)
-                each.destroy_index = (each.destroy_index + 1) % 4
-                if each.destroy_index == 0:
-                    each.reset()
+                if not (delay % 3):
+                    each.destroy_index = (each.destroy_index + 1) % 4
+                    if each.destroy_index == 0:
+                        each.reset()
 
         # 当我方飞机存活状态, 正常展示
         if our_plane.active:
