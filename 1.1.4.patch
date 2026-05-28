@@ -1,0 +1,35 @@
+diff --git a/bin/main.py b/bin/main.py
+index ad7a0a8..6df7cd8 100644
+--- a/bin/main.py
++++ b/bin/main.py
+@@ -96,7 +96,8 @@ def main():
+                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
+                                  2)
+             else:
+-                if each.destroy_index == 0:
++                if not each.is_destroying:
++                    each.is_destroying = True
+                     enemy1_down_sound.play()
+                 screen.blit(each.destroy_images[each.destroy_index], each.rect)
+                 each.destroy_index = (each.destroy_index + 1) % 4
+diff --git a/src/enemy.py b/src/enemy.py
+index b8b3ea4..e7af010 100644
+--- a/src/enemy.py
++++ b/src/enemy.py
+@@ -30,6 +30,7 @@ class SmallEnemy(pygame.sprite.Sprite):
+         )
+         self.active = True
+         self.destroy_index = 0
++        self.is_destroying = False
+         self.destroy_images = []
+         self.destroy_images.extend(
+             [
+@@ -57,7 +58,7 @@ class SmallEnemy(pygame.sprite.Sprite):
+         """
+         self.rect.left, self.rect.top = (randint(0, self.width - self.rect.width), randint(-5 * self.rect.height, 0))
+         self.active = True
+-        self.destroy_index = 0
++        self.is_destroying = False
+ 
+ 
+ class MidEnemy(pygame.sprite.Sprite):

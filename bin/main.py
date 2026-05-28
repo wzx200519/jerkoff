@@ -96,7 +96,8 @@ def main():
                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
                                  2)
             else:
-                if each.destroy_index == 0:
+                if not each.is_destroying:
+                    each.is_destroying = True
                     enemy1_down_sound.play()
                 screen.blit(each.destroy_images[each.destroy_index], each.rect)
                 each.destroy_index = (each.destroy_index + 1) % 4

@@ -30,6 +30,7 @@ class SmallEnemy(pygame.sprite.Sprite):
         )
         self.active = True
         self.destroy_index = 0
+        self.is_destroying = False
         self.destroy_images = []
         self.destroy_images.extend(
             [
@@ -57,7 +58,7 @@ class SmallEnemy(pygame.sprite.Sprite):
         """
         self.rect.left, self.rect.top = (randint(0, self.width - self.rect.width), randint(-5 * self.rect.height, 0))
         self.active = True
-        self.destroy_index = 0
+        self.is_destroying = False
 
 
 class MidEnemy(pygame.sprite.Sprite):
