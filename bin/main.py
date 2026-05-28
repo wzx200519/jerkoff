@@ -96,13 +96,9 @@ def main():
                                  (each.rect.left + each.rect.width * energy_remain, each.rect.top - 5),
                                  2)
             else:
-                if not each.is_destroying:
-                    each.is_destroying = True
+                if each.start_destroy():
                     enemy1_down_sound.play()
-                screen.blit(each.destroy_images[each.destroy_index], each.rect)
-                each.destroy_index = (each.destroy_index + 1) % 4
-                if each.destroy_index == 0:
-                    each.reset()
+                each.draw_destroy(screen)
 
         # 当我方飞机存活状态, 正常展示
         if our_plane.active:
@@ -126,7 +122,8 @@ def main():
                     if enemies_hit:  # 如果子弹击中飞机
                         b.active = False  # 子弹损毁
                         for e in enemies_hit:
-                            e.active = False  # 小型敌机损毁
+                            if e.start_destroy():
+                                enemy1_down_sound.play()
 
         # 毁坏状态绘制爆炸的场面
         else:
@@ -142,7 +139,8 @@ def main():
         if enemies_down:
             our_plane.active = False
             for row in enemies:
-                row.active = False
+                if row.start_destroy():
+                    enemy1_down_sound.play()
 
         # 响应用户的操作
         for event in pygame.event.get():
@@ -167,7 +165,3 @@ def main():
 
         # 绘制图像并输出到屏幕上面
         pygame.display.flip()
-
-
-
-

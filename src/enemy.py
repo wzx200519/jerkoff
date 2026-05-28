@@ -51,13 +51,30 @@ class SmallEnemy(pygame.sprite.Sprite):
         else:
             self.reset()
 
+    def start_destroy(self):
+        if self.is_destroying:
+            return False
+
+        self.active = False
+        self.is_destroying = True
+        self.destroy_index = 0
+        return True
+
+    def draw_destroy(self, surface):
+        surface.blit(self.destroy_images[self.destroy_index], self.rect)
+        self.destroy_index += 1
+        if self.destroy_index >= len(self.destroy_images):
+            self.reset()
+
     def reset(self):
         """
         当敌机向下移动出屏幕且飞机是需要进行随机出现的, 以及敌机死亡
         :return:
         """
         self.rect.left, self.rect.top = (randint(0, self.width - self.rect.width), randint(-5 * self.rect.height, 0))
+        self.energy = SmallEnemy.energy
         self.active = True
+        self.destroy_index = 0
         self.is_destroying = False
 
 
@@ -73,5 +90,3 @@ class BigEnemy(pygame.sprite.Sprite):
     def __init__(self):
         super(BigEnemy, self).__init__()
         self.image = pygame.image.load("material/image/enemy3.png")
-
-
